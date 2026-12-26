@@ -32,7 +32,7 @@ android {
     if (portable) {
         defaultConfig.applicationIdSuffix = ".demo"
     }
-    sourceSets["main"].java.srcDir(if (portable) "src/portable/java" else "src/connected/java")
+    sourceSets["main"].kotlin.directories.add(if (portable) "src/portable/java" else "src/connected/java")
     buildFeatures {
         compose = true
         buildConfig = true
@@ -43,6 +43,7 @@ android {
     }
 }
 dependencies {
+    implementation("androidx.core:core-ktx:1.19.1")
     implementation(platform("androidx.compose:compose-bom:2026.02.01"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
@@ -58,3 +59,4 @@ dependencies {
     }
     testImplementation("junit:junit:4.13.2")
 }
+
