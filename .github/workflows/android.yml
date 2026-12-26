@@ -26,3 +26,28 @@ jobs:
             app/build/outputs/apk/debug/*.apk
             app/build/reports/
           retention-days: 7
+
+  startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build the school preview with test settings
+        env:
+          SUPABASE_URL: https://school.invalid
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_fake_for_launch_test
+        run: ./gradlew -PschoolPreview=true :app:assembleDebug :app:testDebugUnitTest
+      - name: Enable virtualization for the ephemeral runner
+        run: sudo setfacl -m "u:$(whoami):rw" /dev/kvm
+      - name: Verify cold launch on Android 16
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/launch-test.sh

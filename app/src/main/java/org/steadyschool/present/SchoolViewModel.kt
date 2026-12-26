@@ -23,7 +23,8 @@ data class ScreenState(
     val message: String? = null
 )
 
-class SchoolViewModel(private val app: PresentApp) : AndroidViewModel(app) {
+class SchoolViewModel(application: Application) : AndroidViewModel(application) {
+    private val app = getApplication<PresentApp>()
     private val api = app.api
     private val data = MutableStateFlow(ScreenState())
     val ui = data.asStateFlow()

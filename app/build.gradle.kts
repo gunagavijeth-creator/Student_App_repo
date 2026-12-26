@@ -15,7 +15,10 @@ require(endpoint.isEmpty() || endpoint.matches(Regex("https://[A-Za-z0-9.-]+")))
 require(publishable.isEmpty() || publishable.matches(Regex("sb_publishable_[A-Za-z0-9_-]+"))) {
     "Only a Supabase publishable key may be included in this app."
 }
-val portable = providers.gradleProperty("portableDemo").orNull == "true"
+val demoOnly = providers.gradleProperty("portableDemo").orNull == "true"
+val schoolPreview = providers.gradleProperty("schoolPreview").orNull == "true"
+require(!(schoolPreview && demoOnly)) { "Choose either schoolPreview or portableDemo." }
+val portable = demoOnly || schoolPreview
 
 android {
     namespace = "org.steadyschool.present"
@@ -24,13 +27,13 @@ android {
         applicationId = "org.steadyschool.present"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
-        buildConfigField("String", "URL", "\"" + (if (portable) "" else endpoint) + "\"")
-        buildConfigField("String", "KEY", "\"" + (if (portable) "" else publishable) + "\"")
+        versionCode = 2
+        versionName = "1.0.1"
+        buildConfigField("String", "URL", "\"" + (if (demoOnly) "" else endpoint) + "\"")
+        buildConfigField("String", "KEY", "\"" + (if (demoOnly) "" else publishable) + "\"")
     }
     if (portable) {
-        defaultConfig.applicationIdSuffix = ".demo"
+        defaultConfig.applicationIdSuffix = if (schoolPreview) ".preview" else ".demo"
     }
     sourceSets["main"].kotlin.directories.add(if (portable) "src/portable/java" else "src/connected/java")
     buildFeatures {
