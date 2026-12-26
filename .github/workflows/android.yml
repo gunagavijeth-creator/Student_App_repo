@@ -16,8 +16,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Android SDK
-        run: sdkmanager "build-tools;36.0.0" "$(sdkmanager --list | awk '/^[ ]*platforms;android-37(\.0)?[ ]+\|/ {print $1; exit}')"
       - name: Compile and test the connected app
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
       - uses: actions/upload-artifact@v6
