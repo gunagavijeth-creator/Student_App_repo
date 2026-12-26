@@ -180,10 +180,10 @@ class Supabase(private val store: SessionStore) {
         else request("/rest/v1/students", "POST", data.put("id", s.id), access)
         Unit
     }
-    suspend fun attendance(entries: List<Entry>) = authorized {
+    suspend fun attendance(entries: List<Entry>, fillOnly: Boolean) = authorized {
         val data = JSONArray()
         entries.forEach { data.put(json("student_id" to it.student, "day" to it.day.toString(), "mark" to it.mark.name)) }
-        request("/rest/v1/attendance?on_conflict=student_id,day", "POST", data, access, "resolution=merge-duplicates")
+        request("/rest/v1/attendance?on_conflict=student_id,day", "POST", data, access, if (fillOnly) "resolution=ignore-duplicates" else "resolution=merge-duplicates")
         Unit
     }
     suspend fun follow(f: FollowUp, edit: Boolean) = authorized {

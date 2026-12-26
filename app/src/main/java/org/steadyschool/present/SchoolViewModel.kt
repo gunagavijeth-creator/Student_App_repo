@@ -71,7 +71,10 @@ class SchoolViewModel(private val app: PresentApp) : AndroidViewModel(app) {
         }
         showSchool(sampleSchool(schoolDay()))
     }
-    fun login(mail: String, password: String) = perform { showSchool(api.signIn(mail, password)) }
+    fun login(mail: String, password: String) = perform {
+        cancelReminders(app)
+        showSchool(api.signIn(mail, password))
+    }
     fun register(name: String, mail: String, password: String, done: () -> Unit) = perform {
         api.register(name, mail, password)
         done()
@@ -112,9 +115,12 @@ class SchoolViewModel(private val app: PresentApp) : AndroidViewModel(app) {
             throw Notice("This roll number is already used in this class.")
         school.copy(students = (school.students.filterNot { it.id == s.id } + s).sortedBy { it.name })
     }
-    fun mark(rows: List<Entry>, done: () -> Unit) = change("Attendance saved", done) { school, live ->
+    fun mark(rows: List<Entry>, fillOnly: Boolean = false, done: () -> Unit) = change("Attendance saved", done) { school, live ->
         if (rows.isEmpty() || rows.any { it.day > schoolDay() }) throw Notice("Choose a valid date and mark.")
-        if (live) api.attendance(rows)
+        if (live) {
+            api.attendance(rows, fillOnly)
+            if (fillOnly) return@change api.fetch()
+        }
         school.withMarks(rows)
     }
     fun follow(f: FollowUp, done: () -> Unit = {}) = change("Follow-up saved", done) { school, live ->

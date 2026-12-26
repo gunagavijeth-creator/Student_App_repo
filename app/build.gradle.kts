@@ -42,6 +42,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+val verifyReleaseSettings = tasks.register("verifyReleaseSettings") {
+    doLast {
+        check(!portable && endpoint.isNotBlank() && publishable.isNotBlank()) {
+            "Release requires SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY."
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseSettings) }
+
 dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     implementation(platform("androidx.compose:compose-bom:2026.02.01"))

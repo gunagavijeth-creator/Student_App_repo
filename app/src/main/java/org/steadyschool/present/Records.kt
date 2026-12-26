@@ -75,7 +75,7 @@ fun RollCall(roster: List<Student>, school: School, state: ScreenState, vm: Scho
         text = { Text("Mark ${unmarked.size} unmarked students present for ${day.label("d MMM yyyy")}? Existing marks will stay unchanged.") },
         confirmButton = { TextButton({
             confirm = false
-            vm.mark(unmarked.map { Entry(it.id, day, Mark.PRESENT) }) {}
+            vm.mark(unmarked.map { Entry(it.id, day, Mark.PRESENT) }, fillOnly = true) {}
         }, enabled = !busy) { Text("Mark present") } },
         dismissButton = { TextButton({ confirm = false }) { Text("Cancel") } })
 }

@@ -12,6 +12,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,10 +48,10 @@ fun Workspace(page: Page, go: (Page) -> Unit, school: School, state: ScreenState
                     BadgeLabel("Demo", colors.primary)
                 }
                 Spacer(Modifier.weight(1f))
-                if (!demo) IconButton({ vm.refresh() }, enabled = !state.busy) {
+                if (!demo) IconButton({ vm.refresh() }, Modifier.semantics { contentDescription = "Refresh records" }, enabled = !state.busy) {
                     Text("↻", fontSize = 26.sp, color = colors.primary)
                 }
-                Surface(onClick = { go(Page.Profile) }, shape = CircleShape, color = colors.primaryContainer) {
+                Surface(onClick = { go(Page.Profile) }, modifier = Modifier.semantics { contentDescription = "Teacher profile" }, shape = CircleShape, color = colors.primaryContainer) {
                     Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
                         Text(profile.name.take(1).uppercase(), fontWeight = FontWeight.Bold)
                     }

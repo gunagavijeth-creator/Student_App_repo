@@ -6,10 +6,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.animation.AnimatedContent
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
+
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
 
 val Navy = Color(0xFF101B35)
 val Blue = Color(0xFF315CBA)
-val Sky = Color(0xFF5B8DEF)
+
 val Day = lightColorScheme(primary = Blue, onPrimary = Color.White, background = Color(0xFFF5F7FC),
     surface = Color.White, onSurface = Navy, onBackground = Navy, onSurfaceVariant = Color(0xFF53627B),
     primaryContainer = Color(0xFFE0EBFF), onPrimaryContainer = Color(0xFF173C8A),
